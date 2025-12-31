@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Rumuuuuu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.popup {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.96);
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+  animation: pop 0.8s ease;
+  max-width: 360px;
+}
+
+h1 { color: #c9184a; margin-bottom: 5px; }
+h2 { color: #6a040f; margin-top: 0; }
+
+p {
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.photo-heart {
+  width: 150px;
+  height: 150px;
+  margin: 20px auto;
+  background: url('rumu.jpg') center/cover;
+  clip-path: path("M75 30 C75 0 0 0 0 50 C0 90 75 140 75 140 C75 140 150 90 150 50 C150 0 75 0 75 30 Z");
+}
+
+#countdown {
+  margin: 15px 0;
+  font-size: 18px;
+  color: #c9184a;
+  font-weight: bold;
+}
+
+#hiddenMsg {
+  display: none;
+  margin-top: 15px;
+  font-size: 20px;
+  color: #c9184a;
+  font-weight: bold;
+  animation: fadeIn 2s ease forwards;
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #c9184a;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh) scale(0.5); opacity: 1; }
+  to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="popup">
+  <h1>Happy New Year 🎆</h1>
+  <h2>Rumuuuuu ❤️</h2>
+
+  <div class="photo-heart"></div>
+
+  <div id="countdown">Counting our moments… ⏳</div>
+
+  <p>
+    A new year begins, and all I want
+is a lifetime of moments with you.
+Every smile, every laugh, every quiet second
+I want to share it all.
+You are my today, my tomorrow,
+and every dream in between.
+With you, even ordinary days feel special,.
+No matter where life takes us,
+I choose you now, always, and forever Manuuuuu.💫
+  </p>
+
+  <div id="hiddenMsg">I love you forever ❤️</div>
+
+  <button onclick="playMusic()">Play Our Song 🎵</button>
+</div>
+
+<audio id="bgMusic" src="tu-chahiye.mp3"></audio>
+
+<script>
+// MUSIC
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+
+// COUNTDOWN
+const newYear = new Date("January 1, 2026 00:00:00").getTime();
+let fireworksStarted = false;
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = newYear - now;
+
+  if (diff <= 0 && !fireworksStarted) {
+    document.getElementById("countdown").innerHTML =
+      "✨ Happy New Year My Love ✨";
+    document.getElementById("hiddenMsg").style.display = "block";
+    startFireworks();
+    fireworksStarted = true;
+    return;
+  }
+
+  if (diff > 0) {
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+      `${d}d ${h}h ${m}m ${s}s until our New Year 💖`;
+  }
+}, 1000);
+
+// HEARTS
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+// FIREWORKS
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function startFireworks() {
+  setInterval(() => {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    for (let i = 0; i < 40; i++) {
+      drawParticle(x, y);
+    }
+  }, 600);
+}
+
+function drawParticle(x, y) {
+  const angle = Math.random() * 2 * Math.PI;
+  const speed = Math.random() * 4 + 2;
+  let life = 30;
+
+  const interval = setInterval(() => {
+    ctx.fillStyle = `rgba(255, ${Math.random()*200}, ${Math.random()*200}, 0.8)`;
+    ctx.beginPath();
+    ctx.arc(x, y, 2, 0, Math.PI * 2);
+    ctx.fill();
+    x += Math.cos(angle) * speed;
+    y += Math.sin(angle) * speed;
+    life--;
+    if (life <= 0) clearInterval(interval);
+  }, 30);
+}
+</script>
+
+</body>
+</html>
